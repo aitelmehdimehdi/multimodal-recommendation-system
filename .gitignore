@@ -1,1 +1,11 @@
+# Generated datasets
+task_1/outputs/*.parquet
+
+# Trained models
+task_2/outputs/*.pt
+
+# Other generated outputs (optionnel)
+*.pth
+*.ckpt
+
 /dataset/
