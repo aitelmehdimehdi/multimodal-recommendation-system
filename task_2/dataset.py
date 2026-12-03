@@ -27,7 +27,8 @@ class CTRDataset(Dataset):
         self.hist_seqs   = np.stack(df["hist_seq"].to_list()).astype(np.int64)
 
         if is_test:
-            self.sample_ids = df["ID"].to_numpy().astype(np.int64)
+            # Pas de colonne ID → utilise l'index de la ligne comme ID
+            self.sample_ids = np.arange(len(df), dtype=np.int64)
             self.labels     = None
         else:
             self.labels = df["label"].to_numpy().astype(np.float32)
